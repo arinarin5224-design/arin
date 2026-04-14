@@ -1,0 +1,41 @@
+<!DOCTYPE html><html>
+<head>
+<title>Reviews</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"><style>
+body{
+background:#fff;
+}
+
+h3{
+color:#c59d5f;
+text-align:center;
+}
+
+.card{
+border:2px solid #c59d5f;
+}
+
+.btn-gold{
+background:#c59d5f;
+color:white;
+border:none;
+}
+
+.btn-gold:hover{
+background:black;
+color:#c59d5f;
+}
+</style></head><body><div class="container mt-5"><h3>Reviews for {{product.name}}</h3><div class="text-center mb-4">
+<a href="{% url 'add_review' product.id %}" class="btn btn-gold">
+Add Review
+</a>
+</div>{% for r in reviews %}
+
+<div class="card mb-3 p-3"><b>User:</b> {{r.user.name}} <br>
+<b>Rating:</b> ⭐ {{r.rating}} / 5 <br>
+<b>Review:</b> {{r.review}}
+
+</div>{% empty %}
+
+<p class="text-center">No reviews yet</p>
+{% endfor %}</div></body>
+</html>
